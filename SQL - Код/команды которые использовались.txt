@@ -1,0 +1,22 @@
+1) Первый запрос
+
+SELECT * FROM Tests WHERE id = 1;
+
+2)Второй запрос 
+
+SELECT t.title, q.text, a.text 
+FROM Tests t
+JOIN Questions q ON t.id = q.test_id
+JOIN Answers a ON q.id = a.question_id;
+
+3)Добавляем запись 
+
+INSERT INTO Results (test_id, score, total, percentage) VALUES (3, 2, 2, 100);
+
+4)Изменяем уже существующую запись 
+
+UPDATE Tests SET description = 'RrRrRrR' WHERE id = 1;
+
+5)Удаляем все записи у которых процент меньше 60 
+
+DELETE FROM Results WHERE percentage < 60;

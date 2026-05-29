@@ -1,0 +1,53 @@
+CREATE TABLE Tests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE Questions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    test_id INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    correct_answer INTEGER NOT NULL,
+    FOREIGN KEY (test_id) REFERENCES Tests(id)
+);
+
+CREATE TABLE Answers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    question_id INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    is_correct INTEGER DEFAULT 0,
+    FOREIGN KEY (question_id) REFERENCES Questions(id)
+);
+
+CREATE TABLE Results (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    test_id INTEGER NOT NULL,
+    score INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    percentage INTEGER NOT NULL,
+    FOREIGN KEY (test_id) REFERENCES Tests(id)
+);
+
+
+INSERT INTO Tests (title, description) VALUES 
+('География мира', 'Тест по географии'),
+('IT и программирование', 'Тест по IT'),
+('Киноман', 'Тест про кино');
+
+INSERT INTO Questions (test_id, text, correct_answer) VALUES 
+(1, 'Столица Франции?', 2),
+(1, 'Самая большая страна?', 2),
+(2, 'Что означает HTML?', 0),
+(2, 'Какой язык для стилей?', 3);
+
+INSERT INTO Answers (question_id, text, is_correct) VALUES 
+(1, 'Берлин', 0), (1, 'Мадрид', 0), (1, 'Париж', 1), (1, 'Лондон', 0),
+(2, 'США', 0), (2, 'Канада', 0), (2, 'Россия', 1), (2, 'Китай', 0),
+(3, 'Hyper Text Markup Language', 1), (3, 'High Tech Language', 0), (3, 'Home Tool', 0), (3, 'Hyper Transfer', 0),
+(4, 'HTML', 0), (4, 'JavaScript', 0), (4, 'Python', 0), (4, 'CSS', 1);
+
+INSERT INTO Results (test_id, score, total, percentage) VALUES 
+(1, 2, 2, 100),
+(1, 1, 2, 50),
+(2, 2, 2, 100);
